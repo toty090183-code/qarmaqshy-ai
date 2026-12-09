@@ -89,7 +89,7 @@ export const handler = async (event) => {
     let response;
     let data;
 
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 1; attempt++) {
       response = await fetch(url, {
         method: "POST",
         headers: {
@@ -97,7 +97,7 @@ export const handler = async (event) => {
           "x-goog-api-key": key
         },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(8000)
+        signal: AbortSignal.timeout(20000)
       });
 
       data = await response.json();
